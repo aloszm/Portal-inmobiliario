@@ -23,9 +23,9 @@ Si cambia el precio, búscalo también en `index.html` (aparece escrito en los t
 | --- | --- |
 | `index.html` | Los textos. Se lee completa aunque falle la película o JavaScript |
 | `estilo.css` | Colores, letra y acomodo en celular y computadora |
-| `js/pelicula.js` | Reproduce la película al ritmo del dedo |
 | `js/cuentas.js` | Las reglas: ahorro, meses, mensajes. No toca la página, por eso se puede probar sola |
 | `js/app.js` | Une todo: formularios, en qué pretexto vas y carga de la película |
+| `js/pelicula.js`, `js/motor.js`, `js/obrero.js` | La película: qué cuadro toca, cómo se dibuja, y el hilo aparte donde corre para que el dedo nunca espere. Si el navegador no puede, corre en la página |
 | `pelicula/` | 8 fotos grandes y los cuadros de movimiento en tiras de 4, en versión de computadora (`grande`) y de celular (`chica`) |
 | `estudio/` | El set de Blender con el que se hizo la película. No se sube al sitio |
 

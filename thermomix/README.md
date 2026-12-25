@@ -26,7 +26,7 @@ Si cambia el precio, búscalo también en `index.html` (aparece escrito en los t
 | `js/pelicula.js` | Reproduce la película al ritmo del dedo |
 | `js/cuentas.js` | Las reglas: ahorro, meses, mensajes. No toca la página, por eso se puede probar sola |
 | `js/app.js` | Une todo: formularios, en qué pretexto vas y carga de la película |
-| `pelicula/` | 89 cuadros y 8 fotos grandes, en versión de computadora (`grande`) y de celular (`chica`) |
+| `pelicula/` | 8 fotos grandes y los cuadros de movimiento en tiras de 4, en versión de computadora (`grande`) y de celular (`chica`) |
 | `estudio/` | El set de Blender con el que se hizo la película. No se sube al sitio |
 
 El celular solo baja su versión. Con ahorro de datos o movimiento reducido, solo se bajan las fotos fijas.
@@ -40,10 +40,10 @@ cd estudio
 python3.13 -m venv env && env/bin/pip install bpy==5.3.1 pillow
 env/bin/python pelicula.py prueba 480 300 12 0 1 2 3 4 5 6 7   # borrador rápido en out/
 env/bin/python rueda.py                                        # la buena; si se corta, retoma
-env/bin/python revela.py ../pelicula -f                        # la pasa a webp en dos tamaños
+env/bin/python revela.py                                       # la pasa a webp en dos tamaños
 ```
 
-La luz, la cámara y las piezas de cada escena están en la lista `E` de `pelicula.py`.
+Los cuadros sin comprimir se quedan en `estudio/foto` y `estudio/cuadro`, que no se suben al repositorio. La luz, la cámara y las piezas de cada escena están en la lista `E` de `pelicula.py`.
 
 ## Antes de anunciarla
 

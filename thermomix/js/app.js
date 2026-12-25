@@ -65,7 +65,7 @@ function mide() {
 }
 function avanza() {
   pedido = false; const y = scrollY, i = Math.max(0, cimas.findLastIndex((c) => c <= y + 1)), f = i < cimas.length - 1 ? Math.min(1, Math.max(0, (y - cimas[i]) / (cimas[i + 1] - cimas[i]))) : 0, q = (f - (1 - DURA)) / DURA;
-  cine?.ir(i + curva(q)); dichos.forEach((d, k) => { d.style.opacity = k === i ? 1 - curva(q * 2) : ''; });
+  cine?.ir(i + curva(q)); dichos.forEach((d, k) => { d.style.opacity = k === i ? 1 - curva(q * 3.4) : ''; });
   const z = zonas[limites.findLastIndex((l) => l <= y + cabeza.offsetHeight / 2)], raiz = document.documentElement.style; raiz.setProperty('--fondo', z?.dataset.fondo ?? 'transparent'); raiz.setProperty('--letra', z?.dataset.letra ?? '#fff'); cabeza.classList.toggle('oscura', z?.dataset.letra === '#1b030e');
   if (Math.abs(y - anterior) > 6) { cabeza.classList.toggle('guardada', !!z && y > anterior); anterior = y; }
 }
@@ -76,7 +76,7 @@ addEventListener('resize', mide); document.fonts?.ready.then(mide); new ResizeOb
 async function arrancaCine() {
   try {
     const { proyecta } = await import('./pelicula.js'), poco = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
-    cine = proyecta({ canvas: $('cine'), carpeta: ancha.matches ? 'pelicula/grande' : 'pelicula/chica', ancla: () => (ancha.matches ? [0.66, 0.45] : [0.5, 0.45]), soloFotos: poco, alListo: () => $('inicio').classList.add('viva') });
+    cine = proyecta({ canvas: $('cine'), carpeta: ancha.matches ? 'pelicula/grande' : 'pelicula/chica', ancla: (n) => (ancha.matches ? [0.66, 0.45 * Math.min(1, Math.abs(n - 60) / 12)] : [0.5, 0.45]), soloFotos: poco, alListo: () => $('inicio').classList.add('viva') });
     window.cine = cine; avanza();
   } catch (err) { console.warn('Sin película: se queda la foto fija.', err); }
 }

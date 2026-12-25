@@ -22,7 +22,7 @@ fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; }
 header { position: sticky; top: 0; z-index: 20; height: var(--cab); margin-bottom: calc(var(--cab) * -1); padding: 0 var(--orilla); display: flex; align-items: center; gap: 34px; color: var(--letra); background: var(--fondo); transition: color .3s, background .3s, transform .45s cubic-bezier(.2, .8, .2, 1); } header.guardada:not(:focus-within) { transform: translateY(-101%); }
 .marca { margin-right: auto; text-decoration: none; line-height: 1.2; } .marca b { font-weight: 640; font-stretch: 112%; letter-spacing: -.015em; } .marca span { opacity: .78; margin-left: 8px; }
 nav { display: flex; gap: 30px; } nav a { text-decoration: none; padding: 12px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1px no-repeat; transition: background-size .3s; } nav a:hover { background-size: 100% 1px; }
-header .boton { --b: var(--letra); min-height: 44px; padding: 0 20px; background: transparent; color: var(--letra); } header .boton:hover { background: var(--letra); color: var(--noche); } header.oscura .boton:hover { color: var(--cal); }
+header .boton { --b: var(--letra); min-height: 44px; padding: 0 20px; background: transparent; color: var(--letra); } header:not(.oscura) .boton { background: rgb(43 2 17 / .6); } header .boton:hover { background: var(--letra); color: var(--noche); } header.oscura .boton:hover { color: var(--cal); }
 
 /* ---------- La película ---------- */
 .pelicula { position: relative; background: var(--sombra); }

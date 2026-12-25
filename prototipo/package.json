@@ -1,0 +1,9 @@
+{
+  "name": "casa-conocida-prototipo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ver": "python3 -m http.server 4173",
+    "test": "node --test pruebas/*.test.mjs"
+  }
+}

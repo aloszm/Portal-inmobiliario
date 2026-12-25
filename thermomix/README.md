@@ -1,13 +1,13 @@
 # Alonso Miranda, vendedor de Thermomix
 
-Página de ventas de la Thermomix TM7. Al bajar, la máquina se desarma en 3D y **cada pieza contesta un pretexto** del cliente. Después viene una calculadora honesta (si no conviene, lo dice) y un formulario que deja escrito el mensaje de WhatsApp.
+Página de ventas de la Thermomix TM7. Al bajar corre una película de una sola toma: la máquina se abre pieza por pieza frente a un muro bugambilia mientras pasa el día, y **cada pieza contesta un pretexto** del cliente. Después viene una calculadora honesta (si no conviene, lo dice) y un formulario que deja escrito el mensaje de WhatsApp.
 
 ## Verla en tu computadora
 
 ```
 cd thermomix
 npm run ver      # abre http://localhost:4180
-npm test         # prueba las cuentas y los mensajes
+npm test         # prueba las cuentas, los mensajes y que no falte ningún cuadro
 ```
 
 No hay nada que instalar ni compilar: es HTML, CSS y JavaScript directo.
@@ -21,16 +21,29 @@ Si cambia el precio, búscalo también en `index.html` (aparece escrito en los t
 
 | Archivo | Qué hace |
 | --- | --- |
-| `index.html` | Los textos. Se lee completa aunque falle el 3D o JavaScript |
+| `index.html` | Los textos. Se lee completa aunque falle la película o JavaScript |
 | `estilo.css` | Colores, letra y acomodo en celular y computadora |
-| `js/maquina.js` | Las piezas de la TM7 y los ingredientes, modelados con código |
-| `js/escena.js` | Cámara, luces y qué se mueve en cada etapa |
+| `js/pelicula.js` | Reproduce la película al ritmo del dedo |
 | `js/cuentas.js` | Las reglas: ahorro, meses, mensajes. No toca la página, por eso se puede probar sola |
-| `js/app.js` | Une todo: formularios, colores al bajar y carga del 3D |
-| `vendor/three.js` | Motor 3D Three.js 0.180 (MIT), empaquetado solo con lo que se usa desde `vendor/entrada.js` |
+| `js/app.js` | Une todo: formularios, en qué pretexto vas y carga de la película |
+| `pelicula/` | 89 cuadros y 8 fotos grandes, en versión de computadora (`grande`) y de celular (`chica`) |
+| `estudio/` | El set de Blender con el que se hizo la película. No se sube al sitio |
 
-Rehacer el motor 3D, solo si algún día se actualiza:
-`npm i three@0.180.0 esbuild && npx esbuild vendor/entrada.js --bundle --format=esm --minify --legal-comments=eof --outfile=vendor/three.js`
+El celular solo baja su versión. Con ahorro de datos o movimiento reducido, solo se bajan las fotos fijas.
+
+## Rehacer la película
+
+Solo hace falta si quieres cambiar la luz, el color del muro o el movimiento. Tarda cerca de 50 minutos en una computadora de 4 núcleos sin tarjeta gráfica.
+
+```
+cd estudio
+python3.13 -m venv env && env/bin/pip install bpy==5.3.1 pillow
+env/bin/python pelicula.py prueba 480 300 12 0 1 2 3 4 5 6 7   # borrador rápido en out/
+env/bin/python rueda.py                                        # la buena; si se corta, retoma
+env/bin/python revela.py ../pelicula -f                        # la pasa a webp en dos tamaños
+```
+
+La luz, la cámara y las piezas de cada escena están en la lista `E` de `pelicula.py`.
 
 ## Antes de anunciarla
 
@@ -40,4 +53,4 @@ Rehacer el motor 3D, solo si algún día se actualiza:
 
 ## Créditos
 
-Datos: páginas de Thermomix México, Vorwerk España y Thermomix Estados Unidos, consultadas el 25 de diciembre de 2026 (ligas al pie de la página). Letra: Sofia Sans (OFL). Fotos: Unsplash. Thermomix, TM7, Varoma y Cookidoo son marcas de Vorwerk; esta no es una página oficial.
+Datos: páginas de Thermomix México, Vorwerk España y Thermomix Estados Unidos, consultadas el 25 de diciembre de 2026 (ligas al pie de la página). Letra: Archivo (OFL). Fotos de comida: Unsplash. La máquina es una recreación propia en 3D. Thermomix, TM7, Varoma y Cookidoo son marcas de Vorwerk; esta no es una página oficial.

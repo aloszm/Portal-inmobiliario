@@ -2,7 +2,6 @@ import { CONFIG } from './config.js';
 import { cuenta, veredicto, pesos, mensajeDemostracion, mensajeCuenta, ligaWhatsApp } from './cuentas.js';
 
 const $ = (id) => document.getElementById(id), raiz = document.documentElement;
-const COLORES = ['#ffc02e', '#b9cf3d', '#d42e18', '#8f1145', '#ff8b23', '#ff9fb4', '#ffc02e', '#d42e18'], CLAROS = [2, 3, 7]; // en estos fondos la letra va blanca
 
 const CONTROLES = [
   { id: 'veces', texto: '¿Cuántas veces por semana piden o salen a comer?', min: 0, max: 14, paso: 1, ver: String },
@@ -25,7 +24,7 @@ $('dias').innerHTML = fichas('dia', DIAS); $('horas').innerHTML = fichas('hora',
 function pinta() {
   for (const c of CONTROLES) { const i = $(c.id); if (c.id === 'cocinas') { i.max = Math.max(1, e.veces); i.disabled = !e.veces; } const v = c.id === 'cocinas' ? Math.min(e.cocinas, e.veces) : e[c.id]; i.value = v; $('v-' + c.id).textContent = c.ver(v); i.setAttribute('aria-valuetext', c.ver(v)); i.style.setProperty('--lleno', `${(v - c.min) / (i.max - c.min) * 100}%`); }
   const datos = { ...e, precio: CONFIG.precio }, r = cuenta(datos), v = veredicto(r);
-  $('r-titulo').hidden = r.meses === null; $('r-grande').textContent = v.grande; $('r-texto').textContent = v.texto; $('r-barra').style.width = `${r.meses === null ? 100 : Math.min(100, r.meses / 60 * 100)}%`;
+  $('r-titulo').hidden = r.meses === null; $('r-grande').textContent = v.grande; $('r-texto').textContent = v.texto; $('r-barra').style.setProperty('--meses', `${r.meses === null ? 100 : Math.min(100, r.meses / 60 * 100)}%`);
   $('mandar-cuenta').href = ligaWhatsApp(CONFIG.whatsapp, mensajeCuenta(datos));
 
   for (const [id] of PLATILLOS) { const i = $('p-' + id); i.checked = e.platillos.includes(id); i.disabled = !i.checked && e.platillos.length >= 3; }
@@ -55,37 +54,30 @@ function arranca(guardado) {
 }
 pinta(); if (window.claude?.hot?.ready) window.claude.hot.ready(arranca); else arranca(window.claude?.hot?.data);
 
-// ---------- Al bajar: en qué etapa vamos y de qué color va el fondo ----------
-const desarme = $('inicio'), lienzo = $('lienzo'), etapas = [...document.querySelectorAll('.etapa')], ancha = matchMedia('(min-width: 900px)');
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), TONOS = COLORES.map(rgb), curva = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
-let escena = null, pedido = false, centros = [], bandas = [], bajoLienzo = 0;
+// ---------- Al bajar: en qué pretexto vamos ----------
+const cabeza = $('cabeza'), etapas = [...document.querySelectorAll('.etapa')], dichos = etapas.map((x) => x.firstElementChild), zonas = [...document.querySelectorAll('[data-fondo]')], ancha = matchMedia('(min-width: 900px)');
+const DURA = 0.55, curva = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }; // el último 55% de cada tramo es movimiento; antes, la escena espera a que leas
+let cine = null, pedido = false, cimas = [], limites = [], anterior = 0;
 
 function mide() {
-  const y = scrollY; bajoLienzo = document.querySelector('header').offsetHeight + lienzo.offsetHeight;
-  centros = etapas.map((s) => { const r = s.getBoundingClientRect(); return ancha.matches ? r.top + y + r.height / 2 : r.top + y + Math.min(r.height, innerHeight * 0.53) / 2; }); bandas = [...document.querySelectorAll('.banda')].map((b) => ({ y: b.getBoundingClientRect().top + y, fondo: getComputedStyle(b).backgroundColor, letra: getComputedStyle(b).color })); avanza(); }
+  const y = scrollY, fijo = parseFloat(getComputedStyle(dichos[0]).top) || 0; cimas = etapas.map((x) => x.getBoundingClientRect().top + y - fijo);
+  limites = zonas.map((z) => z.getBoundingClientRect().top + y); avanza();
+}
 function avanza() {
-  pedido = false;
-  const mira = scrollY + (ancha.matches ? innerHeight / 2 : (bajoLienzo + innerHeight) / 2);
-  let s = 0; if (mira >= centros.at(-1)) s = centros.length - 1; else for (let i = 0; i < centros.length - 1; i++) if (mira >= centros[i]) s = i + (mira - centros[i]) / (centros[i + 1] - centros[i]);
-  if (scrollY < 4) s = 0;
-  const i = Math.min(COLORES.length - 2, Math.floor(s)), k = curva((s - i - 0.36) / 0.28), c = TONOS[i].map((v, j) => Math.round(v + (TONOS[i + 1][j] - v) * k)), claro = CLAROS.includes(k > 0.5 ? i + 1 : i);
-  const fondo = `rgb(${c})`, letra = claro ? '#fff' : '#17120c'; desarme.style.setProperty('--fondo', fondo); desarme.style.setProperty('--letra', letra); desarme.classList.toggle('claro', claro);
-  const b = bandas.findLast((x) => x.y <= scrollY + 34); raiz.style.setProperty('--fondo', b ? b.fondo : fondo); raiz.style.setProperty('--letra', b ? b.letra : letra);
-  escena?.ir(s);
+  pedido = false; const y = scrollY, i = Math.max(0, cimas.findLastIndex((c) => c <= y + 1)), f = i < cimas.length - 1 ? Math.min(1, Math.max(0, (y - cimas[i]) / (cimas[i + 1] - cimas[i]))) : 0, q = (f - (1 - DURA)) / DURA;
+  cine?.ir(i + curva(q)); dichos.forEach((d, k) => { d.style.opacity = k === i ? 1 - curva(q * 2) : ''; });
+  const z = zonas[limites.findLastIndex((l) => l <= y + cabeza.offsetHeight / 2)], raiz = document.documentElement.style; raiz.setProperty('--fondo', z?.dataset.fondo ?? 'transparent'); raiz.setProperty('--letra', z?.dataset.letra ?? '#fff'); cabeza.classList.toggle('oscura', z?.dataset.letra === '#1b030e');
+  if (Math.abs(y - anterior) > 6) { cabeza.classList.toggle('guardada', !!z && y > anterior); anterior = y; }
 }
 addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(avanza); } }, { passive: true });
-addEventListener('resize', mide); document.fonts?.ready.then(mide); mide();
+addEventListener('resize', mide); document.fonts?.ready.then(mide); new ResizeObserver(mide).observe(document.body); mide();
 
-// ---------- El 3D llega después de que la página ya se puede leer ----------
-async function cargaEscena() {
+// ---------- La película se baja después de que la página ya se puede leer ----------
+async function arrancaCine() {
   try {
-    const { montar } = await import('./escena.js'), fotos = {};
-    escena = montar({ canvas: $('escena'), marco: lienzo, etiquetas: $('etiquetas'), fotos, quieto: matchMedia('(prefers-reduced-motion: reduce)').matches });
-    new IntersectionObserver(([x]) => escena.corre(x.isIntersecting && !document.hidden)).observe(lienzo);
-    document.addEventListener('visibilitychange', () => escena.corre(!document.hidden && lienzo.getBoundingClientRect().bottom > 0));
-    avanza(); desarme.classList.add('viva');
-    Promise.all(['tacos', 'salmon', 'risotto', 'guisado'].map((n) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = `fotos/${n}.webp`; fotos[n] = i; }))).then(() => document.fonts?.load('800 40px "Sofia Sans"')).then(() => escena.fotosListas());
-    window.escena = escena;
-  } catch (err) { console.warn('Sin 3D: se queda la imagen fija.', err); }
+    const { proyecta } = await import('./pelicula.js'), poco = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
+    cine = proyecta({ canvas: $('cine'), carpeta: ancha.matches ? 'pelicula/grande' : 'pelicula/chica', ancla: () => (ancha.matches ? [0.66, 0.45] : [0.5, 0.45]), soloFotos: poco, alListo: () => $('inicio').classList.add('viva') });
+    window.cine = cine; avanza();
+  } catch (err) { console.warn('Sin película: se queda la foto fija.', err); }
 }
-if (document.readyState === 'complete') cargaEscena(); else addEventListener('load', cargaEscena);
+if (document.readyState === 'complete') arrancaCine(); else addEventListener('load', arrancaCine);

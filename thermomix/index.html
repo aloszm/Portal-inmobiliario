@@ -4,33 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alonso Miranda, vendedor de Thermomix</title>
-<meta name="claude:search" content="Página de ventas de Alonso Miranda para la Thermomix TM7. Al bajar, un modelo 3D de la máquina se desarma y cada pieza contesta una duda antes de comprar. Incluye una calculadora para saber en cuántos meses se paga y un formulario que arma el mensaje de WhatsApp para pedir una demostración.">
-<meta name="description" content="La TM7 se desarma frente a ti y cada pieza contesta una duda. Haz la cuenta con tus números y pide una demostración con Alonso Miranda.">
-<meta name="theme-color" content="#ffc02e">
-<link rel="preload" href="fuentes/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fotos/maquina.webp" as="image">
+<meta name="claude:search" content="Página de ventas de Alonso Miranda para la Thermomix TM7. Al bajar corre una película donde la máquina se abre pieza por pieza frente a un muro bugambilia mientras pasa el día, y cada pieza contesta una duda antes de comprar. Incluye una calculadora para saber en cuántos meses se paga y un formulario que arma el mensaje de WhatsApp para pedir una demostración.">
+<meta name="description" content="La TM7 se abre frente a ti y cada pieza contesta una duda. Haz la cuenta con tus números y pide una demostración con Alonso Miranda.">
+<meta name="theme-color" content="#3d0319">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="pelicula/grande/foto-0.webp" as="image" media="(min-width: 900px)">
+<link rel="preload" href="pelicula/chica/foto-0.webp" as="image" media="(max-width: 899px)">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="salta" href="#cuenta">Ir a la cuenta</a>
-<header>
+<header id="cabeza">
   <a class="marca" href="#inicio"><b>Alonso Miranda</b> <span>vendedor de Thermomix</span></a>
   <nav aria-label="Secciones"><a href="#cuenta">La cuenta</a><a href="#demostracion">Demostración</a><a href="#antes">Antes de pagar</a></nav>
   <a class="boton chico" data-wa="hola" href="#demostracion">Escríbeme</a>
 </header>
 <main>
-  <div class="desarme" id="inicio">
-    <div class="lienzo" id="lienzo">
-      <img id="cartel" src="fotos/maquina.webp" width="1000" height="1000" alt="Thermomix TM7 negra con la pantalla encendida, recreada en 3D">
-      <canvas id="escena" aria-hidden="true"></canvas>
-      <div id="etiquetas" aria-hidden="true"></div>
+  <div class="pelicula" id="inicio">
+    <div class="cuadro" id="cuadro">
+      <picture><source media="(max-width: 899px)" srcset="pelicula/chica/foto-0.webp"><img src="pelicula/grande/foto-0.webp" width="2048" height="1280" alt="Thermomix TM7 negra frente a un muro bugambilia, con el sol de la mañana entrando de lado"></picture>
+      <canvas id="cine" aria-hidden="true"></canvas>
     </div>
     <div class="etapas">
       <section class="etapa portada"><div class="dicho">
         <h1><span>Trae tus pretextos.</span> <span>Yo los desarmo.</span></h1>
-        <p>Soy Alonso Miranda y vendo Thermomix. Ve bajando: la TM7 se abre pieza por pieza, y cada una contesta una duda de las que todos tenemos antes de pagar $34,900.</p>
+        <p>Soy Alonso Miranda y vendo Thermomix. Baja y la TM7 se abre pieza por pieza. Cada una contesta una duda de las que todos tenemos antes de pagar $34,900.</p>
         <p class="botones"><a class="boton" href="#demostracion">Quiero verla cocinar</a><a class="boton hueco" href="#cuenta">Hacer mi cuenta</a></p>
-        <p class="pista">Baja para desarmarla. Arrástrala para girarla.</p>
       </div></section>
       <section class="etapa"><div class="dicho">
         <h2>«Somos un montón»</h2>
@@ -59,8 +58,8 @@
       </div></section>
       <section class="etapa"><div class="dicho">
         <h2>«¿Y quién lava todo eso?»</h2>
-        <p>Casi todo, el lavavajillas. ¿No tienes? Primero se enjuaga sola con su modo de limpieza y luego le das tú una pasada a mano.</p>
-        <p class="dato"><b>Solo la base</b> no se moja: trapo húmedo y listo</p>
+        <p>Todo lo que ves flotando se mete al lavavajillas. ¿No tienes? Se enjuaga sola con su modo de limpieza y luego le das tú una pasada a mano.</p>
+        <p class="dato"><b>Solo la base</b> se queda fuera: trapo húmedo y listo</p>
       </div></section>
       <section class="etapa"><div class="dicho">
         <h2>«Está carísima»</h2>
@@ -71,46 +70,40 @@
     </div>
   </div>
 
-  <section id="cuenta" class="banda blanca">
-    <div class="ancho dos">
-      <form id="numeros" autocomplete="off">
-        <h2>¿En cuánto se paga?</h2>
-        <p>Son números de ejemplo. Muévelos hasta que se parezcan a tu casa.</p>
-        <div id="controles"></div>
-      </form>
-      <div class="ticket" aria-live="polite">
-        <p id="r-titulo">Se paga en</p>
-        <p id="r-grande">15 meses</p>
-        <div class="pista-meses" aria-hidden="true"><i id="r-barra"></i><span class="tope">Garantía de fábrica: 2 años</span></div>
-        <div class="escala" aria-hidden="true"><span>Hoy</span><span>5 años</span></div>
-        <p id="r-texto"></p>
-        <a class="boton" id="mandar-cuenta" target="_blank" rel="noopener" href="#cuenta">Mandársela a Alonso</a>
-        <p class="nota">No cuenta la luz ni la suscripción a Cookidoo después de los 3 meses.</p>
+  <section id="cuenta" class="cuenta" data-letra="#1b030e" data-fondo="#fdeef0">
+    <form id="numeros" autocomplete="off">
+      <h2>¿En cuánto se paga?</h2>
+      <p>Son números de ejemplo. Muévelos hasta que se parezcan a tu casa.</p>
+      <div id="controles"></div>
+    </form>
+    <div class="resultado" aria-live="polite">
+      <i id="r-barra" aria-hidden="true"></i>
+      <p id="r-titulo">Se paga en</p>
+      <p class="grande" id="r-grande">15 meses</p>
+      <p class="texto" id="r-texto"></p>
+      <a class="boton" id="mandar-cuenta" target="_blank" rel="noopener" href="#cuenta">Mandársela a Alonso</a>
+      <p class="nota">No cuenta la luz ni la suscripción a Cookidoo después de los 3 meses. El sol del muro avanza con los meses: si lo llena, ya pasaron 5 años.</p>
+    </div>
+  </section>
+
+  <section id="demostracion" class="demo" data-letra="#fff" data-fondo="#1b030e">
+    <form id="pedido">
+      <fieldset class="platillos"><legend class="oculto">Platillos</legend><div id="platillos"></div></fieldset>
+      <div class="datos">
+        <h2>Escoge qué cocinamos</h2>
+        <p class="entrada">Ninguna página te va a convencer como verla trabajar. Elige hasta tres platillos y mándame el mensaje ya escrito.</p>
+        <div class="campo personas"><span id="l-personas">¿Cuántos son?</span><div class="paso" role="group" aria-labelledby="l-personas"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="personas">4</output><button type="button" id="mas" aria-label="Una persona más">+</button></div></div>
+        <fieldset class="campo"><legend>¿Qué día?</legend><div class="fichas" id="dias"></div></fieldset>
+        <fieldset class="campo"><legend>¿A qué hora?</legend><div class="fichas" id="horas"></div></fieldset>
+        <div class="par"><label class="campo" for="nombre">Tu nombre<input id="nombre" autocomplete="given-name" maxlength="40"></label><label class="campo" for="colonia">Tu colonia<input id="colonia" autocomplete="address-level3" maxlength="60"></label></div>
+        <div class="mensaje"><p id="mensaje"></p></div>
+        <p class="botones"><a class="boton" id="mandar" target="_blank" rel="noopener" href="#demostracion">Abrir en WhatsApp</a><button type="button" class="boton hueco" id="copiar">Copiar mensaje</button></p>
+        <p class="nota" id="aviso-numero" hidden>Vista previa: falta poner el número de Alonso. Por ahora WhatsApp te deja elegir a quién mandarlo.</p>
       </div>
-    </div>
+    </form>
   </section>
 
-  <section id="demostracion" class="banda maiz">
-    <div class="ancho">
-      <h2>Escoge qué cocinamos</h2>
-      <p class="entrada">Ninguna página te va a convencer como verla trabajar. Elige hasta tres platillos y mándame el mensaje ya escrito.</p>
-      <form id="pedido" class="dos">
-        <fieldset class="platillos"><legend class="oculto">Platillos</legend><div id="platillos"></div></fieldset>
-        <div class="datos">
-          <div class="campo"><span id="l-personas">¿Cuántos son?</span><div class="paso" role="group" aria-labelledby="l-personas"><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="personas">4</output><button type="button" id="mas" aria-label="Una persona más">+</button></div></div>
-          <fieldset class="campo"><legend>¿Qué día?</legend><div class="fichas" id="dias"></div></fieldset>
-          <fieldset class="campo"><legend>¿A qué hora?</legend><div class="fichas" id="horas"></div></fieldset>
-          <div class="par"><label class="campo" for="nombre">Tu nombre<input id="nombre" autocomplete="given-name" maxlength="40"></label><label class="campo" for="colonia">Tu colonia<input id="colonia" autocomplete="address-level3" maxlength="60"></label></div>
-          <div class="mensaje"><p id="mensaje"></p></div>
-          <p class="botones"><a class="boton" id="mandar" target="_blank" rel="noopener" href="#demostracion">Abrir en WhatsApp</a><button type="button" class="boton hueco" id="copiar">Copiar mensaje</button></p>
-          <p class="nota" id="aviso-numero" hidden>Vista previa: falta poner el número de Alonso. Por ahora WhatsApp te deja elegir a quién mandarlo.</p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <section id="antes" class="banda tinta">
-    <div class="ancho">
+  <section id="antes" class="antes" data-letra="#1b030e" data-fondo="#fdeef0">
       <h2>Lo que conviene saber antes de pagar</h2>
       <dl>
         <div><dt>No hornea ni fríe</dt><dd>Amasa el pan, pero el horno lo pones tú. Dora hasta 160 °C, que no es lo mismo que freír.</dd></div>
@@ -119,21 +112,21 @@
         <div><dt>La devolución tiene límites</dt><dd>Vorwerk México la acepta hasta 30 días después de la entrega, sin abrir o si salió defectuosa. No entran las compras con promoción ni las del programa de presentador. Pregunta tu caso antes de pagar.</dd></div>
         <div><dt>El precio se mueve</dt><dd>$34,900 es el que publicaba Thermomix México el 25 de diciembre de 2026. Promociones y meses se confirman el día que compras.</dd></div>
       </dl>
-    </div>
   </section>
 
-  <section class="banda cierre">
-    <div class="ancho">
+  <section class="cierre" data-letra="#fff" data-fondo="transparent">
+    <picture><source media="(max-width: 899px)" srcset="pelicula/chica/foto-7.webp"><img src="pelicula/grande/foto-7.webp" width="2048" height="1280" loading="lazy" decoding="async" alt="La misma máquina de noche, alumbrada por su pantalla"></picture>
+    <div>
       <h2>¿Te quedó un pretexto?</h2>
       <p>Mándamelo. Si no sé la respuesta, la averiguo.</p>
       <a class="boton" data-wa="duda" href="#demostracion">Escribirle a Alonso</a>
     </div>
   </section>
 </main>
-<footer>
-  <div class="ancho">
+<footer data-letra="#fff" data-fondo="#1b030e">
+  <div>
     <p><b>Alonso Miranda</b>, vendedor de Thermomix. Esta es su página personal, no el sitio oficial de Thermomix ni de Vorwerk México.</p>
-    <p>Thermomix®, TM7, Varoma® y Cookidoo® son marcas de Vorwerk. La máquina en 3D es una recreación hecha para esta página. Fotos de comida: Unsplash.</p>
+    <p>Thermomix®, TM7, Varoma® y Cookidoo® son marcas de Vorwerk. La máquina de la película es una recreación en 3D hecha para esta página, no una foto oficial. Fotos de comida: Unsplash.</p>
     <details><summary>De dónde salen los datos</summary>
       <ul>
         <li>Precio y modos de cocina: <a href="https://www.thermomix.mx/unete-al-equipo/">thermomix.mx, Únete</a> y <a href="https://www.thermomix.mx/tm7/">thermomix.mx, TM7</a></li>

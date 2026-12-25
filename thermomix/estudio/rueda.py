@@ -2,7 +2,7 @@
 from pelicula import *
 PASOS = [12,12,12,12,12,16,12]
 # Tramos con un cuadro extra a la mitad, donde el movimiento es brusco. Igual que RANGOS en js/pelicula.js
-MEDIOS = []
+MEDIOS = [(36, 47), (24, 35), (7, 14), (69, 78), (48, 53)]
 s, P = arma(); s.cycles.adaptive_min_samples = 6
 def hace(ruta, t, w, h, m):
     if os.path.exists(ruta): return

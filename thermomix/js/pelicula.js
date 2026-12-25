@@ -2,7 +2,7 @@
 export const PASOS = [12, 12, 12, 12, 12, 16, 12]; // cuadros entre cada pretexto y el siguiente
 export const INICIOS = PASOS.reduce((x, p) => [...x, x.at(-1) + p], [0]);
 // Donde el movimiento es brusco hay además un cuadro a la mitad: el 36.5 va entre el 36 y el 37. Van a la par con estudio/rueda.py.
-export const RANGOS = [];
+export const RANGOS = [[7, 14], [24, 35], [36, 47], [48, 53], [69, 78]];
 const ULTIMO = INICIOS.at(-1), CERCA = 4, LEJOS = 8, MEDIOS = new Set(RANGOS.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i + 0.5)));
 export const CUADROS = [...Array.from({ length: ULTIMO + 1 }, (_, i) => i), ...MEDIOS].sort((a, b) => a - b);
 export const POR_TIRA = 4, TIRAS = Math.ceil(CUADROS.length / POR_TIRA); // cada tira es una imagen con 4 cuadros seguidos, uno debajo del otro

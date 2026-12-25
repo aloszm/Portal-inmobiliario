@@ -33,7 +33,7 @@ El celular solo baja su versión. Con ahorro de datos o movimiento reducido, sol
 
 ## Rehacer la película
 
-Solo hace falta si quieres cambiar la luz, el color del muro o el movimiento. Tarda cerca de 50 minutos en una computadora de 4 núcleos sin tarjeta gráfica.
+Solo hace falta si quieres cambiar la luz, el color del muro o el movimiento. Tarda cerca de 75 minutos en una computadora de 4 núcleos sin tarjeta gráfica.
 
 ```
 cd estudio

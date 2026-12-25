@@ -1,0 +1,1 @@
+{ "name": "alonso-miranda-thermomix", "private": true, "type": "module", "scripts": { "ver": "python3 -m http.server 4180", "test": "node --test pruebas/cuentas.test.mjs" } }

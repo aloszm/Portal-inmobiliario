@@ -54,3 +54,7 @@ asesor, fotos en un servidor, páginas que Google pueda leer, avisos por WhatsAp
 - Fotos: [Unsplash](https://unsplash.com/license). No son casas de Querétaro.
 - Calles y zonas: © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL. `datos/mapa.json` es una versión simplificada.
 - Ilustraciones: propias.
+
+## Otro proyecto en este repositorio
+
+[`thermomix/`](thermomix/) es la página de ventas de Alonso Miranda para la Thermomix TM7. No comparte código con el portal; conviene pasarla a su propio repositorio antes de publicarla.

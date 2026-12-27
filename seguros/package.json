@@ -1,0 +1,1 @@
+{ "name": "letra-grande-seguros", "private": true, "type": "module", "scripts": { "ver": "python3 -m http.server 4190", "test": "node --test pruebas/cuentas.test.mjs" } }

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letra Grande, seguros de auto</title>
+<meta name="claude:search" content="Página de venta de ejemplo para un agente de seguros de auto en México. Una lupa agranda la letra chica de la póliza, hay un formulario corto que arma el mensaje de WhatsApp, una tabla de qué cubre cada paquete, una calculadora de deducible y los pasos si acabas de chocar. Rosa mexicano, papel blanco y marcatextos amarillo.">
+<meta name="description" content="Seguro de auto explicado en grande: qué no paga, cuánto pones tú y qué hacer si chocas. Cotiza por WhatsApp sin dejar tu teléfono.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d6006c">
+<link rel="preload" href="letra/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#cotizar">Ir a cotizar</a>
+<header>
+<p class="ejemplo">Página de ejemplo. No vende seguros ni representa a ninguna aseguradora.</p>
+<div class="arriba">
+  <a class="marca" href="#inicio">Letra Grande</a>
+  <nav aria-label="Secciones">
+    <a href="#no-paga">Qué no paga</a>
+    <a href="#cubre">Qué cubre</a>
+    <a href="#quien">Quién te atiende</a>
+    <a class="choque" href="#choque">Acabo de chocar</a>
+  </nav>
+</div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="dice">
+    <h1><span>La letra chica de tu seguro de auto,</span> en grande.</h1>
+    <p>Te digo qué <strong>no</strong> te van a pagar antes de que firmes. Luego te cotizo por WhatsApp.</p>
+    <a class="boton" href="#cotizar">Cotizar mi coche</a>
+    <small>No te pido tu teléfono. Tú me escribes primero.</small>
+  </div>
+
+  <div class="mesa">
+    <div class="hoja" role="group" aria-label="Póliza de ejemplo. Elige una cláusula para verla en grande">
+      <p class="membrete">Condiciones generales del seguro de automóviles</p>
+      <button type="button" aria-pressed="true" data-grande="Si manejas Uber y no lo dijiste, pueden no pagarte. *Ni con la app apagada.*"><b>Uso del vehículo.</b> Quedan excluidas las pérdidas, daños o responsabilidades que sufra o cause el vehículo cuando, habiéndose estipulado en la carátula el uso personal, sea destinado de manera temporal o permanente al transporte de personas con fines de lucro, con independencia de que la aplicación se encuentre activa.</button>
+      <button type="button" aria-pressed="false" data-grande="Siempre pones una parte. Con 5% en un coche de $200,000, *tú pones $10,000.*"><b>Deducible.</b> En toda indemnización quedará a cargo del asegurado la cantidad que resulte de aplicar, al valor de la unidad a la fecha del siniestro, el porcentaje que por este concepto se consigne en la carátula de la póliza.</button>
+      <button type="button" aria-pressed="false" data-grande="Si das un dato falso, pueden cancelarte. *Aunque no tenga que ver con el choque.*"><b>Omisiones o inexactas declaraciones.</b> Cualquier omisión o inexacta declaración de los hechos facultará a la institución para considerar rescindido de pleno derecho el contrato, aunque no hayan influido en la realización del siniestro.</button>
+      <button type="button" aria-pressed="false" data-grande="¿Te robaron los espejos o las llantas? *Normalmente eso no entra.* Se agrega aparte."><b>Robo parcial.</b> Esta cobertura en ningún caso ampara el robo de partes o accesorios, interiores o exteriores, del vehículo asegurado cuando no sea a consecuencia del robo total de la unidad, salvo convenio expreso.</button>
+      <button type="button" aria-pressed="false" data-grande="Si se te pasa el último día para pagar, *te quedas sin seguro.*"><b>Cesación por falta de pago.</b> De no cubrirse la prima o la fracción correspondiente dentro del término convenido, los efectos del contrato cesarán automáticamente a las doce horas del último día de ese plazo.</button>
+      <div class="lupa" aria-live="polite"><p>Si manejas Uber y no lo dijiste, pueden no pagarte. <mark>Ni con la app apagada.</mark></p></div>
+    </div>
+    <p class="pista">Toca cualquier párrafo de la hoja.</p>
+  </div>
+</section>
+
+<section class="cotizar" id="cotizar">
+  <div>
+    <h2>Cinco datos y me escribes</h2>
+    <form id="forma" novalidate>
+      <div class="campo ancho"><label for="coche">¿Qué coche es?</label><input id="coche" name="coche" autocomplete="off" placeholder="Marca y modelo" aria-describedby="e-coche"><p class="mal" id="e-coche"></p></div>
+      <div class="campo ancho"><label for="anio">¿De qué año?</label><input id="anio" name="anio" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="e-anio"><p class="mal" id="e-anio"></p></div>
+      <fieldset class="campo todo" aria-describedby="e-uso aviso"><legend>¿Para qué lo usas?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="uso" id="uso-personal" value="personal"><span>Mío y de mi familia</span></label>
+          <label><input type="radio" name="uso" id="uso-app" value="app"><span>Uber, DiDi u otra app</span></label>
+          <label><input type="radio" name="uso" id="uso-trabajo" value="trabajo"><span>Reparto o trabajo</span></label>
+        </div>
+        <p class="mal" id="e-uso"></p><p id="aviso" role="status"></p>
+      </fieldset>
+      <div class="campo"><label for="cp">Código postal donde duerme</label><input id="cp" name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="e-cp"><p class="mal" id="e-cp"></p></div>
+      <div class="campo"><label for="edad">Edad de quien más lo maneja</label><input id="edad" name="edad" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="e-edad"><p class="mal" id="e-edad"></p></div>
+    </form>
+  </div>
+  <div class="chat">
+    <p class="titulo">Esto es lo que me vas a mandar</p>
+    <p class="globo" id="globo">Hola, quiero cotizar el seguro de mi coche.
+Coche: ____ ____
+Uso: ____
+Código postal: ____
+Edad de quien más lo maneja: ____</p>
+    <button class="boton verde" type="submit" form="forma">Seguir en WhatsApp</button>
+    <p id="listo" role="status"></p>
+    <small>Esta página no guarda lo que escribes. A mí me llega cuando tú lo mandas. <a href="#privacidad">Qué hago con tus datos</a></small>
+  </div>
+  <p class="precio"><strong>El precio lo pone la aseguradora, no yo.</strong> Por ley no puedo subirlo ni bajarlo. Te mando las opciones con la misma cobertura para que compares parejo, y puedes revisarlas en el simulador gratuito de la CONDUSEF.</p>
+</section>
+
+<section class="nopaga" id="no-paga">
+  <h2>Por esto te pueden decir que no</h2>
+  <ul>
+    <li><strong>Lo usabas para <mark>Uber, DiDi o reparto</mark> y no avisaste.</strong><span>Con póliza de uso personal pueden no pagarte, aunque la app estuviera apagada.</span></li>
+    <li><strong>Ibas <mark>tomado.</mark></strong><span>Según la póliza, no te pagan o te cobran más deducible.</span></li>
+    <li><strong>Manejaba alguien <mark>sin licencia.</mark></strong><span>Cuenta sobre todo si fue su culpa o si era menor de edad.</span></li>
+    <li><strong>Diste un <mark>dato falso</mark> al contratar.</strong><span>La ley deja cancelar el seguro aunque ese dato no causara el choque.</span></li>
+    <li><strong>Se te pasó <mark>el pago.</mark></strong><span>El seguro se apaga a las 12 del último día que tenías para pagar.</span></li>
+    <li><strong>Aceptaste la culpa o <mark>firmaste un arreglo.</mark></strong><span>Lo que prometas sin permiso de la aseguradora lo pagas tú.</span></li>
+    <li><strong>Se descompuso <mark>solo.</mark></strong><span>El seguro paga accidentes, no desgaste ni fallas del motor.</span></li>
+  </ul>
+  <p>Cada póliza cambia un poco. Antes de que pagues, revisamos juntos la tuya.</p>
+</section>
+
+<section class="cubre" id="cubre">
+  <h2>Qué paga cada paquete</h2>
+  <table>
+    <thead><tr><th scope="col">Si pasa esto</th><th scope="col">Básico</th><th scope="col">Limitado</th><th scope="col">Amplio</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Le pegas a otro coche<small>Lo del otro, hasta el tope de tu póliza</small></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+      <tr><th scope="row">Se lastiman los que van contigo<small>Hasta el tope de tu póliza</small></th><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+      <tr><th scope="row">Te roban el coche completo<small>Menos tu deducible</small></th><td class="no">No</td><td>Sí</td><td>Sí</td></tr>
+      <tr><th scope="row">Tú chocas tu coche<small>Menos tu deducible</small></th><td class="no">No</td><td class="no">No</td><td>Sí</td></tr>
+      <tr><th scope="row">Te chocan y se van<small>Menos tu deducible</small></th><td class="no">No</td><td class="no">No</td><td>Sí</td></tr>
+      <tr><th scope="row">Te roban espejos o llantas<small>Hay que agregarlo</small></th><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+    </tbody>
+  </table>
+  <p class="nota">Así agrupa los paquetes la CONDUSEF. El básico también se llama "responsabilidad civil" o "daños a terceros". Manda lo que diga tu póliza.</p>
+</section>
+
+<section class="cuanto" id="deducible">
+  <div>
+    <h2>Lo que pones tú</h2>
+    <p>Se llama deducible. Si te roban el coche o es pérdida total, te pagan su valor menos esta parte.</p>
+    <label for="valor">Tu coche vale <output id="v-valor" for="valor">$200,000</output></label>
+    <input type="range" id="valor" min="50000" max="800000" step="10000" value="200000">
+    <fieldset><legend>Deducible de tu póliza</legend>
+      <div class="opciones chicas">
+        <label><input type="radio" name="ded" id="ded-3" value="3"><span>3%</span></label>
+        <label><input type="radio" name="ded" id="ded-5" value="5" checked><span>5%</span></label>
+        <label><input type="radio" name="ded" id="ded-10" value="10"><span>10%</span></label>
+        <label><input type="radio" name="ded" id="ded-20" value="20"><span>20%</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="cuenta" aria-live="polite">
+    <p><span>Tú pones</span><b id="tuyo">$10,000</b></p>
+    <div class="barra" aria-hidden="true"><i id="parte"></i></div>
+    <p class="suyo">La aseguradora paga <span id="suyo">$190,000</span></p>
+    <small>Un seguro más barato muchas veces trae un deducible más alto. Pregunta siempre por los dos números.</small>
+  </div>
+</section>
+
+<section class="quejas" id="quejas">
+  <h2>De esto se queja la gente, y esto hago yo</h2>
+  <p class="nota">Quejas de seguro de auto en la CONDUSEF, enero a junio de 2026: 6,767 en total. Datos publicados por <a href="https://www.eluniversal.com.mx/consultas/rankings/seguros-de-auto/" target="_blank" rel="noopener">El Universal</a>.</p>
+  <ol>
+    <li><div><b>2,073</b><span>porque les negaron el pago</span><div class="barra" aria-hidden="true"><i style="width:100%"></i></div></div>
+      <p>Antes de firmar repasamos qué no cubre y declaramos el uso real del coche. Si te niegan el pago, pedimos el motivo por escrito y te acompaño a la CONDUSEF, que es gratis.</p></li>
+    <li><div><b>1,135</b><span>porque tardaron en pagarles</span><div class="barra" aria-hidden="true"><i style="width:54.8%"></i></div></div>
+      <p>La aseguradora tiene 30 días desde que recibe tus papeles completos. Te ayudo a entregarlos bien a la primera. Si se pasan, te deben intereses.</p></li>
+    <li><div><b>1,117</b><span>porque tardó la reparación</span><div class="barra" aria-hidden="true"><i style="width:53.9%"></i></div></div>
+      <p>Pregunto al taller por ti y te aviso cómo va. Tú no tienes que andar persiguiendo a nadie.</p></li>
+  </ol>
+  <p class="honesto">Yo no decido si te pagan. Eso lo decide la aseguradora. Mi trabajo es que llegues con todo en regla.</p>
+</section>
+
+<section class="choco" id="choque">
+  <div>
+    <h2>¿Acabas de chocar?</h2>
+    <p>Respira. Haz esto en orden.</p>
+    <a class="boton blanco" href="tel:911">Hay heridos: llama al 911</a>
+  </div>
+  <ol>
+    <li><strong>Ponte a salvo.</strong> Prende las intermitentes y aléjate si hay fuego o gasolina.</li>
+    <li><strong>Llama a tu aseguradora.</strong> El teléfono está en tu póliza. Pide el número de reporte y apúntalo.</li>
+    <li><strong>Toma fotos.</strong> Los golpes, las placas de los dos coches y la calle completa.</li>
+    <li><strong>No aceptes la culpa ni firmes arreglos.</strong> Tampoco pagues ni recibas dinero ahí.</li>
+    <li><strong>Espera al ajustador.</strong> Es quien manda la aseguradora. Nadie repara nada hasta que él lo autorice.</li>
+  </ol>
+</section>
+
+<section class="quien" id="quien">
+  <div>
+    <h2>Que veas con quién tratas</h2>
+    <p>Un agente de verdad te enseña su cédula sin que se lo ruegues. Búscala tú mismo en la <a href="https://agentesajustadores.cnsf.gob.mx/" target="_blank" rel="noopener">página de la CNSF</a>: ahí sale si está vigente y si tiene sanciones.</p>
+    <p class="dinero"><strong>Nunca me des dinero a mí.</strong> Le pagas a la aseguradora, y siempre te da recibo oficial. Si alguien te pide un anticipo, no sigas.</p>
+  </div>
+  <dl class="cedula">
+    <div class="foto" aria-hidden="true"><svg viewBox="0 0 80 96"><circle cx="40" cy="36" r="17"/><path d="M8 96c0-22 14-34 32-34s32 12 32 34z"/></svg></div>
+    <div class="n"><dt>Agente de seguros</dt><dd data-agente="nombre">Por llenar</dd></div>
+    <div><dt>Cédula de la CNSF</dt><dd data-agente="cedula">Por llenar</dd></div>
+    <div><dt>Vigente hasta</dt><dd data-agente="vigencia">Por llenar</dd></div>
+    <div><dt>Tipo de autorización</dt><dd data-agente="autorizacion">Por llenar</dd></div>
+    <div><dt>Domicilio</dt><dd data-agente="domicilio">Por llenar</dd></div>
+    <div class="n"><dt>Trabajo con estas aseguradoras</dt><dd data-agente="aseguradoras">Por llenar</dd></div>
+  </dl>
+</section>
+
+<section class="dudas" id="dudas">
+  <h2>Lo que casi siempre me preguntan</h2>
+  <div>
+    <details><summary>¿Es obligatorio tener seguro?</summary><p>En carreteras federales sí: la ley pide uno que pague los daños que les hagas a otros. Muchos estados también lo exigen. Dime el tuyo y lo revisamos.</p></details>
+    <details><summary>¿Cuánto ganas tú?</summary><p>Una comisión que paga la aseguradora. Puedes pedirle por escrito el porcentaje exacto y tiene hasta diez días hábiles para contestarte.</p></details>
+    <details><summary>¿Y si la póliza dice otra cosa?</summary><p>Tienes 30 días desde que la recibes para pedir que la corrijan. Después de eso se da por aceptada, así que la revisamos juntos el primer día.</p></details>
+    <details><summary>¿Cuánto tiempo tengo para reclamar?</summary><p>En seguro de auto, dos años desde que pasó. No esperes: entre más tiempo pase, más difícil es juntar pruebas.</p></details>
+    <details><summary>¿Hay algo más barato?</summary><p>Pregunta por el seguro básico estandarizado de responsabilidad civil. Todas las aseguradoras usan el mismo contrato, así que ahí sí puedes comparar solo por precio.</p></details>
+    <details><summary>¿Puedo leer el contrato antes?</summary><p>Sí, y deberías. Los contratos están en el RECAS, el registro público de la CONDUSEF. Te paso el de tu cotización.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cierre">
+    <p>¿Lo vemos en grande?</p>
+    <a class="boton" href="#cotizar">Cotizar mi coche</a>
+  </div>
+  <section id="privacidad">
+    <h2>Qué hago con tus datos</h2>
+    <p><strong>Quién los usa:</strong> <span data-agente="nombre">el agente (por llenar)</span>, con domicilio en <span data-agente="domicilio">(por llenar)</span>. <strong>Qué datos:</strong> tu coche, año, uso, código postal y la edad de quien maneja, más tu número cuando me escribes. No pido datos sensibles. <strong>Para qué:</strong> solo para cotizar tu seguro y contestarte. Si quiero avisarte de renovaciones o mandarte promociones, te lo pregunto antes.</p>
+    <details><summary>Leer el aviso de privacidad completo</summary>
+      <p><strong>Con quién los comparto.</strong> Con las aseguradoras a las que les pida tu cotización, y solo con esas. No los vendo.</p>
+      <p><strong>Tus derechos.</strong> Puedes pedir verlos, corregirlos, borrarlos u oponerte a que los use (derechos ARCO), y también quitarme el permiso que me diste. Escríbeme a <span data-agente="correo">(correo por llenar)</span> con tu nombre, lo que pides y una identificación.</p>
+      <p><strong>Cómo limitar su uso.</strong> Dime "ya no me escribas" por WhatsApp o por correo y dejo de hacerlo.</p>
+      <p><strong>Si cambia este aviso.</strong> Pongo la versión nueva aquí mismo, con su fecha, y te aviso por WhatsApp si cambia para qué los uso.</p>
+      <p><strong>Si no te hago caso.</strong> Puedes quejarte ante la Secretaría Anticorrupción y Buen Gobierno. Versión de ejemplo del 26 de diciembre de 2026: la tiene que revisar un abogado antes de usarse.</p>
+    </details>
+  </section>
+  <p class="fin">Letra Grande es una marca inventada para este ejemplo. ¿Un problema con tu aseguradora? CONDUSEF: <a href="tel:+525553400999">55 5340 0999</a>.</p>
+</footer>
+
+<nav class="abajo" aria-label="Atajos"><a href="#choque">Acabo de chocar</a><a class="fuerte" href="#cotizar">Cotizar</a></nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

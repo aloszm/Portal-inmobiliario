@@ -54,3 +54,11 @@ Los cuadros sin comprimir se quedan en `estudio/foto` y `estudio/cuadro`, que no
 ## Créditos
 
 Datos: páginas de Thermomix México, Vorwerk España y Thermomix Estados Unidos, consultadas el 25 de diciembre de 2026 (ligas al pie de la página). Letra: Archivo (OFL). Fotos de comida: Unsplash. La máquina es una recreación propia en 3D. Thermomix, TM7, Varoma y Cookidoo son marcas de Vorwerk; esta no es una página oficial.
+
+## Cómo está en el servidor
+
+Corre en Coolify, en su propio proyecto y contenedor, aparte de cualquier otra cosa. `Dockerfile` arma el sitio y
+`servidor/nginx.conf` dice cómo se entrega: qué guarda el celular, compresión y seguridad. Coolify lee esta rama de GitHub,
+pero no se actualiza solo: después de subir un cambio, hay que presionar **Redeploy** en la aplicación.
+
+Mientras no haya permiso de Thermomix para usar la marca, el sitio le pide a Google que no lo muestre (`X-Robots-Tag` en `nginx.conf`).

@@ -6,6 +6,7 @@ export const agente = {
   cedula: '',        // número de cédula de la CNSF
   vigencia: '',      // hasta cuándo vale la cédula
   domicilio: '',     // dónde trabaja
+  seguro: '',        // su seguro de responsabilidad civil por errores y omisiones (obligatorio)
   aseguradoras: '',  // con cuáles tiene contrato
   whatsapp: '',      // con lada de país y sin signos: 5212221234567
   correo: '',        // para dudas de datos personales
